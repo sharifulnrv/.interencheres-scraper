@@ -1,0 +1,20 @@
+# Temporary data files
+lots.json
+cookies.json
+response.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Development tools
+.gemini/
+.agents/
+debug_*.py
+test_*.py
+debug_icons.json
