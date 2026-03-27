@@ -4,14 +4,17 @@ A Python-based web scraper for Interencheres lot listings. It extracts lot detai
 
 ## Features
 
-- **Cloudflare Bypass**: Uses `cloudscraper` to handle protected pages.
-- **Sale Type Extraction**: Automatically identifies if a lot is "Live", "Catalogue", or "Chrono" based on UI markers and icons.
-- **Multi-Page Scraping**: Supports automatic iteration through all available search result pages.
+- **Infinite Execution**: The bot runs in a continuous loop until manually stopped.
+- **Auction Status Tracking**: 
+  - **"Auction continue"**: For currently active lots.
+  - **"Auction completed"**: Automatically re-labels lots that are finished or no longer present on the website.
+- **Cloudflare & Captcha Bypass**: 
+  - Uses `cloudscraper` to handle protected pages.
+  - Automatic session reset (clears cookies and re-initializes scraper) upon 403 Forbidden errors (captchas).
+- **Removed Product Recording**: If a previously tracked lot is removed from the search results, it is marked as completed rather than being deleted, preserving its last known price and info.
+- **Multi-Page Scraping**: Automatically iterates through up to 100 pages of search results per cycle.
 - **Real-Time Saving**: Results are saved to `lots.json` incrementally after each page is processed.
-- **Stealth & Reliability**:
-  - Randomized human-like delays.
-  - Automatic retry mechanism with cookie clearing when no results are found.
-  - Range-satisfaction check (stops at the last page).
+- **Cycle Wait Time**: Currently configured to wait 60 seconds between full scraping cycles.
 
 ## Installation
 
@@ -37,11 +40,13 @@ To search for a specific item (e.g., "iphone"):
 python scraper.py "iphone"
 ```
 
+### Stopping the Bot
+The bot will run indefinitely. To stop it, press **Ctrl+C** in the terminal.
+
 ## Output
 
 The scraper generates:
-- `lots.json`: A structured JSON file containing all extracted lot details.
-- `cookies.json`: Persistent session data to help with consistent scraping.
+- `lots.json`: A structured JSON file containing all extracted lot details with updated statuses and timestamps.
 
 ## License
 
