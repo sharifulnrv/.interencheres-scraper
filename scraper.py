@@ -247,7 +247,7 @@ def scrape_interencheres(search_query="car"):
         print(f"Cycle finished. Total lots in DB: {len(current_db)}")
         
         # Wait before next cycle
-        wait_time = 60 # 1 minutes
+        wait_time = 5 # 5 seconds
         print(f"Waiting {wait_time} seconds before next cycle. Press Ctrl+C to stop manually.")
         time.sleep(wait_time)
 
